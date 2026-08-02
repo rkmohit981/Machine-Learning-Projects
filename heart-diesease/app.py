@@ -14,6 +14,8 @@ from sklearn.pipeline import Pipeline
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import accuracy_score, confusion_matrix, classification_report
 
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
 # Page Configuration
 st.set_page_config(
     page_title="Heart Disease AI App",
@@ -24,8 +26,9 @@ st.set_page_config(
 # 1. DATA & MODEL LOADING HELPERS
 @st.cache_data
 def load_dataset():
-    if os.path.exists("heart.csv"):
-        df = pd.read_csv("heart.csv")
+    csv_path = os.path.join(BASE_DIR, "heart.csv")
+    if os.path.exists(csv_path):
+        df = pd.read_csv(csv_path)
         # Ensure fbs is dropped if present in heart.csv
         if 'fbs' in df.columns:
             df = df.drop(columns=['fbs'])
@@ -84,21 +87,22 @@ def train_and_save_pipeline(df):
 
     grid_search.fit(X_train, y_train)
     
-    with open("grid.pkl", "wb") as f:
+    pkl_path = os.path.join(BASE_DIR, "grid.pkl")
+    with open(pkl_path, "wb") as f:
         pickle.dump(grid_search, f)
         
     return grid_search, X_test, y_test
 
 @st.cache_resource
 def load_saved_model():
-    if os.path.exists("grid.pkl"):
+    pkl_path = os.path.join(BASE_DIR, "grid.pkl")
+    if os.path.exists(pkl_path):
         try:
-            with open("grid.pkl", "rb") as f:
+            with open(pkl_path, "rb") as f:
                 return pickle.load(f)
         except Exception:
             return None
     return None
-
 
 # APP NAVIGATION & MAIN INTERFACE
 df = load_dataset()
