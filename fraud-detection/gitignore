@@ -1,0 +1,20 @@
+# Data files
+data/
+*.csv
+
+# Trained model files
+*.pkl
+*.joblib
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# OS
+.DS_Store
+Thumbs.db
