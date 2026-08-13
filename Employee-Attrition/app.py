@@ -199,7 +199,7 @@ input_df = pd.DataFrame([input_dict])
 # ---------------------------------------------------------
 if st.button("🔍 Predict Attrition Risk", type="primary", use_container_width=True):
     try:
-        proba = model.predict_proba(input_df)[:, 1][0]
+        proba = float(model.predict_proba(input_df)[:, 1][0])
         prediction = "Yes" if proba >= threshold else "No"
         label = label_encoder.inverse_transform([1])[0] if prediction == "Yes" else \
             label_encoder.inverse_transform([0])[0]

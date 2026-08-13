@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aura — Digital Wellbeing Reading</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700&family=Sora:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="noise"></div>
+
+<header class="top">
+  <div class="brand"><span class="brand-mark"></span> Aura</div>
+  <div class="top-note">Digital Wellbeing Reading · Local Model</div>
+</header>
+
+<main>
+  <section class="hero">
+
+    <div class="aura-col">
+      <div class="aura-stage">
+        <canvas id="auraCanvas"></canvas>
+        <div class="aura-ring r2"></div>
+        <div class="aura-ring r1"></div>
+        <div class="aura-orb" id="auraOrb">
+          <div class="aura-core" id="auraCore"></div>
+        </div>
+      </div>
+
+      <div class="aura-caption">
+        <span class="eyebrow">Your live signal</span>
+        <h1>How's your mind doing&nbsp;online?</h1>
+        <p>Aura shifts as you fill in the form — a quiet mirror of the habits you describe. Answer honestly; the reading is only as clear as the picture you give it.</p>
+      </div>
+
+      <div class="aura-live"><span class="dot"></span> listening for input</div>
+    </div>
+
+    <div class="panel-wrap">
+      <div class="panel" id="panel">
+        <div class="panel-head">
+          <span class="eyebrow">Assessment</span>
+          <h2>Tell Aura about your week</h2>
+          <p>Twelve quick fields, one prediction. Nothing here is stored or sent anywhere except your own local API at <code class="mono">127.0.0.1:8000</code>.</p>
+        </div>
+
+        <form id="predictForm" novalidate>
+
+          <div class="field" style="animation-delay:.02s">
+            <label for="Age">Age <span class="val" id="AgeVal">—</span></label>
+            <input type="number" id="Age" min="10" max="100" placeholder="e.g. 21" required>
+          </div>
+
+          <div class="field" style="animation-delay:.05s">
+            <label>Gender</label>
+            <div class="segmented" data-group="Gender">
+              <button type="button" data-value="Female">Female</button>
+              <button type="button" data-value="Male">Male</button>
+            </div>
+          </div>
+
+          <div class="field span-2" style="animation-delay:.08s">
+            <label for="Country">Country</label>
+            <input type="text" id="Country" list="countryList" placeholder="Start typing your country…" autocomplete="off" required>
+            <datalist id="countryList"></datalist>
+          </div>
+
+          <div class="field" style="animation-delay:.11s">
+            <label>Academic level</label>
+            <div class="segmented" data-group="Academic_Level">
+              <button type="button" data-value="High School">High School</button>
+              <button type="button" data-value="Undergraduate">Undergrad</button>
+              <button type="button" data-value="Graduate">Graduate</button>
+            </div>
+          </div>
+
+          <div class="field" style="animation-delay:.14s">
+            <label for="Most_Used_Platform">Most used platform</label>
+            <select id="Most_Used_Platform" required>
+              <option value="" disabled selected>Choose one…</option>
+              <option>Instagram</option><option>TikTok</option><option>YouTube</option>
+              <option>Facebook</option><option>Twitter</option><option>Snapchat</option>
+              <option>WhatsApp</option><option>WeChat</option><option>LinkedIn</option>
+              <option>LINE</option><option>KakaoTalk</option><option>VKontakte</option>
+            </select>
+          </div>
+
+          <div class="field span-2" style="animation-delay:.17s">
+            <label>Main purpose of use</label>
+            <div class="segmented" data-group="Purpose_Of_Use">
+              <button type="button" data-value="Entertainment">Entertainment</button>
+              <button type="button" data-value="Networking">Networking</button>
+              <button type="button" data-value="Education">Education</button>
+              <button type="button" data-value="News">News</button>
+            </div>
+          </div>
+
+          <div class="field range-field span-2" style="animation-delay:.20s">
+            <label for="Avg_Daily_Usage_Hours">Average daily screen time <span class="val"><span id="Avg_Daily_Usage_HoursVal">3.0</span> hrs</span></label>
+            <input type="range" id="Avg_Daily_Usage_Hours" min="0" max="16" step="0.1" value="3">
+          </div>
+
+          <div class="field" style="animation-delay:.23s">
+            <label for="Daily_Unlocks">Phone unlocks / day <span class="val" id="Daily_UnlocksVal">—</span></label>
+            <input type="number" id="Daily_Unlocks" min="0" placeholder="e.g. 60" required>
+          </div>
+
+          <div class="field range-field" style="animation-delay:.26s">
+            <label for="Sleep_Hours_Per_Night">Sleep per night <span class="val"><span id="Sleep_Hours_Per_NightVal">7.0</span> hrs</span></label>
+            <input type="range" id="Sleep_Hours_Per_Night" min="0" max="14" step="0.1" value="7">
+          </div>
+
+          <div class="field range-field" style="animation-delay:.29s">
+            <label for="Study_Hours">Study hours / day <span class="val"><span id="Study_HoursVal">2.0</span> hrs</span></label>
+            <input type="range" id="Study_Hours" min="0" max="16" step="0.1" value="2">
+          </div>
+
+          <div class="field range-field" style="animation-delay:.32s">
+            <label for="Physical_Activity_Hours">Physical activity / day <span class="val"><span id="Physical_Activity_HoursVal">1.0</span> hrs</span></label>
+            <input type="range" id="Physical_Activity_Hours" min="0" max="10" step="0.1" value="1">
+          </div>
+
+          <div class="field span-2" style="animation-delay:.35s">
+            <label>Stress level</label>
+            <div class="segmented" data-group="Stress_Level">
+              <button type="button" data-value="Low" data-active-color="Low">Low</button>
+              <button type="button" data-value="Medium" data-active-color="Medium">Medium</button>
+              <button type="button" data-value="High" data-active-color="High">High</button>
+              <button type="button" data-value="Very High" data-active-color="Very High">Very High</button>
+            </div>
+          </div>
+
+          <div class="error-banner" id="errorBanner"></div>
+
+          <div class="submit-row">
+            <button type="submit" class="btn-predict" id="submitBtn">
+              <span class="btn-label">Get my reading</span>
+              <span class="loader"></span>
+            </button>
+            <span class="form-hint">Runs against <code class="mono">POST /predict</code> on your local server.</span>
+          </div>
+
+        </form>
+      </div>
+    </div>
+
+  </section>
+</main>
+
+<footer>Built for a local FastAPI + scikit-learn model · Not a diagnostic tool</footer>
+
+<div class="overlay" id="overlay">
+  <div class="result-card">
+    <button class="result-close" id="closeResult" aria-label="Close">✕</button>
+    <span class="eyebrow" style="color:var(--accent-mint); font-size:.72rem; letter-spacing:.14em; text-transform:uppercase;">Your reading</span>
+    <div class="gauge-wrap">
+      <svg viewBox="0 0 120 120">
+        <circle class="gauge-track" cx="60" cy="60" r="52"></circle>
+        <circle class="gauge-fill" id="gaugeFill" cx="60" cy="60" r="52" stroke="#9b8cff"></circle>
+      </svg>
+      <div class="gauge-center">
+        <span class="score mono" id="scoreValue">0.0</span>
+        <span class="scale">out of 10</span>
+      </div>
+    </div>
+    <h3 class="result-band" id="resultBand">—</h3>
+    <p class="result-copy" id="resultCopy">—</p>
+    <div class="result-actions">
+      <button class="btn-predict" id="tryAgainBtn"><span class="btn-label">Try another scenario</span></button>
+      <button class="btn-ghost" id="closeResult2">Close</button>
+    </div>
+    <p class="disclaimer">Aura is an educational demo of a machine‑learning model and does not diagnose or treat any condition. If you're struggling, please talk to a counselor, doctor, or someone you trust.</p>
+  </div>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
